@@ -1,0 +1,17 @@
+bin/
+obj/
+.idea/
+.vs/
+.vscode/
+.DS_Store
+
+*.user
+*.suo
+
+.env
+.env.*
+!.env.example
+
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
