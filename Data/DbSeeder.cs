@@ -1,7 +1,7 @@
 
 using Microsoft.AspNetCore.Identity;
 
-namespace PawRespect.Api.Data;
+namespace EthiDog.Api.Data;
 
 public static class DbSeeder
 {

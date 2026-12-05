@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace PawRespect.Api.Data;
+namespace EthiDog.Api.Data;
 
 public class AppDbContext : IdentityDbContext
 {

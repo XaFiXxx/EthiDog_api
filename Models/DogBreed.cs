@@ -1,7 +1,6 @@
-using PawRespect.Api.Helpers;
-using PawRespect.Api.Models;
+using EthiDog.Api.Helpers;
 
-namespace PawRespect.Api.Models;
+namespace EthiDog.Api.Models;
 
 public class DogBreed
 {

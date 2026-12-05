@@ -1,4 +1,4 @@
-namespace PawRespect.Api.Helpers;
+namespace EthiDog.Api.Helpers;
 
 public static class SlugHelper
 {

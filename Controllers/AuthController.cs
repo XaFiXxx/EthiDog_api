@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PawRespect.Api.Dtos.Auth;
-using PawRespect.Api.Services;
+using EthiDog.Api.Dtos.Auth;
+using EthiDog.Api.Services;
 
-namespace PawRespect.Api.Controllers;
+namespace EthiDog.Api.Controllers;
 
 [ApiController]
 [Route("api/auth")]

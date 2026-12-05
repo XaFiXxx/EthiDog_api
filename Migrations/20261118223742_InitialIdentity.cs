@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace PawRespect.Api.Migrations
+namespace EthiDog.Api.Migrations
 {
     /// <inheritdoc />
     public partial class InitialIdentity : Migration

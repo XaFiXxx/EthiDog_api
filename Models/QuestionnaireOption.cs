@@ -1,4 +1,4 @@
-namespace PawRespect.Api.Models;
+namespace EthiDog.Api.Models;
 
 public class QuestionnaireOption
 {

@@ -1,6 +1,6 @@
-using PawRespect.Api.Helpers;
+using EthiDog.Api.Helpers;
 
-namespace PawRespect.Api.Models;
+namespace EthiDog.Api.Models;
 
 public class BreedGroup
 {

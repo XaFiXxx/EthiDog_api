@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace PawRespect.Api.Services;
+namespace EthiDog.Api.Services;
 
 public class AuthService
 {

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace PawRespect.Api.Dtos.Auth;
+namespace EthiDog.Api.Dtos.Auth;
 
 public class LoginDto
 {

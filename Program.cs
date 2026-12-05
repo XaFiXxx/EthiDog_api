@@ -1,8 +1,8 @@
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using PawRespect.Api.Data;
-using PawRespect.Api.Services;
+using EthiDog.Api.Data;
+using EthiDog.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,7 +40,7 @@ builder.Services
 // Configuration du cookie
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.Cookie.Name = "PawRespect.Auth";
+    options.Cookie.Name = "EthiDog.Auth";
     options.Cookie.HttpOnly = true;
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
