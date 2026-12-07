@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Models\Enum\" />
+    <Folder Include="Dtos\Breed\" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,6 @@
 using EthiDog.Api.Helpers;
+using EthiDog.Api.Models.Enums;
+using EthiDog.Api.Models;
 
 namespace EthiDog.Api.Models;
 
@@ -80,7 +82,7 @@ public class DogBreed
     public List<BreedImage> Images { get; private set; } = [];
 
     // Publication et suivi
-    public bool IsPublished { get; private set; } = false;
+    public bool IsPublished { get; private set; }
     public DateTimeOffset CreatedAt { get; private set; }
     public DateTimeOffset? UpdatedAt { get; private set; }
 
@@ -94,30 +96,7 @@ public class DogBreed
         bool isFciRecognized,
         Guid? breedSectionId)
     {
-        if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException(
-                "Le nom de la race est obligatoire.",
-                nameof(name));
-
-        if (string.IsNullOrWhiteSpace(description))
-            throw new ArgumentException(
-                "La description de la race est obligatoire.",
-                nameof(description));
-
-        if (breedSectionId == Guid.Empty)
-            throw new ArgumentException(
-                "L'identifiant de la section est invalide.",
-                nameof(breedSectionId));
-
-        if (isFciRecognized && breedSectionId is null)
-            throw new ArgumentException(
-                "Une race reconnue par la FCI doit appartenir à une section FCI.",
-                nameof(breedSectionId));
-
-        if (!isFciRecognized && breedSectionId is not null)
-            throw new ArgumentException(
-                "Une race non reconnue par la FCI ne peut pas appartenir à une section FCI.",
-                nameof(breedSectionId));
+        ValidateGeneralInformation(name, description, isFciRecognized, breedSectionId);
 
         Id = Guid.NewGuid();
 
@@ -140,30 +119,7 @@ public class DogBreed
         bool isFciRecognized,
         Guid? breedSectionId)
     {
-        if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException(
-                "Le nom de la race est obligatoire.",
-                nameof(name));
-
-        if (string.IsNullOrWhiteSpace(description))
-            throw new ArgumentException(
-                "La description de la race est obligatoire.",
-                nameof(description));
-
-        if (breedSectionId == Guid.Empty)
-            throw new ArgumentException(
-                "L'identifiant de la section est invalide.",
-                nameof(breedSectionId));
-
-        if (isFciRecognized && breedSectionId is null)
-            throw new ArgumentException(
-                "Une race reconnue par la FCI doit appartenir à une section FCI.",
-                nameof(breedSectionId));
-
-        if (!isFciRecognized && breedSectionId is not null)
-            throw new ArgumentException(
-                "Une race non reconnue par la FCI ne peut pas appartenir à une section FCI.",
-                nameof(breedSectionId));
+        ValidateGeneralInformation(name, description, isFciRecognized, breedSectionId);
 
         Name = name.Trim();
         Slug = SlugHelper.Generate(Name);
@@ -343,6 +299,91 @@ public class DogBreed
         UpdatedAt = DateTimeOffset.UtcNow;
     }
 
+    // Image principale
+    public void SetPrimaryImage(Guid imageId)
+    {
+        bool exists = Images.Any(image => image.Id == imageId);
+
+        if (!exists)
+        {
+            throw new ArgumentException(
+                "Cette image n'existe pas pour la race.",
+                nameof(imageId));
+        }
+
+        foreach (var image in Images)
+        {
+            if (imageId == image.Id)
+            {
+                image.SetPrimary();
+            }
+            else
+            {
+                image.RemovePrimary();
+            }
+        }
+
+        UpdatedAt = DateTimeOffset.UtcNow;
+    }
+
+    // Publication
+    public void Publish()
+    {
+        if (!Images.Any(image => image.IsPrimary))
+        {
+            throw new InvalidOperationException(
+                "Impossible de publier une race sans une image principale.");
+        }
+
+        if (Characteristics is null)
+        {
+            throw new InvalidOperationException(
+                "Impossible de publier une race sans caractéristiques.");
+        }
+
+        IsPublished = true;
+        UpdatedAt = DateTimeOffset.UtcNow;
+    }
+
+    public void Unpublish()
+    {
+        IsPublished = false;
+        UpdatedAt = DateTimeOffset.UtcNow;
+    }
+
+    // Validation des informations générales
+    private static void ValidateGeneralInformation(
+        string name,
+        string description,
+        bool isFciRecognized,
+        Guid? breedSectionId)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException(
+                "Le nom de la race est obligatoire.",
+                nameof(name));
+
+        if (string.IsNullOrWhiteSpace(description))
+            throw new ArgumentException(
+                "La description de la race est obligatoire.",
+                nameof(description));
+
+        if (breedSectionId == Guid.Empty)
+            throw new ArgumentException(
+                "L'identifiant de la section est invalide.",
+                nameof(breedSectionId));
+
+        if (isFciRecognized && breedSectionId is null)
+            throw new ArgumentException(
+                "Une race reconnue par la FCI doit appartenir à une section FCI.",
+                nameof(breedSectionId));
+
+        if (!isFciRecognized && breedSectionId is not null)
+            throw new ArgumentException(
+                "Une race non reconnue par la FCI ne peut pas appartenir à une section FCI.",
+                nameof(breedSectionId));
+    }
+
     // Validation des intervalles numériques
     private static void ValidateRange(
         decimal? min,
@@ -374,30 +415,49 @@ public class DogBreed
                 maxParameterName);
         }
     }
-    
-    public void SetPrimaryImage(Guid imageId)
-    {
-        bool exists = Images.Any(image => image.Id == imageId);
 
-        if (!exists)
+    public void SetCharacteristics(
+        int activityLevel,
+        int mentalStimulationLevel,
+        int groomingLevel,
+        int sheddingLevel,
+        int vocalizationLevel,
+        int preyDriveLevel,
+        int solitudeSensitivityLevel,
+        int trainingComplexityLevel,
+        SizeCategory sizeCategory
+    )
+    {
+        if (Characteristics == null)
         {
-            throw new ArgumentException(
-                "Cette image n'existe pas pour la race.",
-                nameof(imageId));
+            Characteristics = new BreedCharacteristic(
+                Id,
+                activityLevel, 
+                mentalStimulationLevel,
+                groomingLevel,
+                sheddingLevel,
+                vocalizationLevel,
+                preyDriveLevel,
+                solitudeSensitivityLevel,
+                trainingComplexityLevel,
+                sizeCategory
+                );
         }
-        
-        foreach (var image in Images)
+        else
         {
-            if (imageId == image.Id)
-            {
-                image.SetPrimary();
-            }
-            else
-            {
-                image.RemovePrimary(); 
-            }
+            Characteristics.Update(
+                activityLevel, 
+                mentalStimulationLevel,
+                groomingLevel,
+                sheddingLevel,
+                vocalizationLevel,
+                preyDriveLevel,
+                solitudeSensitivityLevel,
+                trainingComplexityLevel,
+                sizeCategory
+                );
         }
-        
+
         UpdatedAt = DateTimeOffset.UtcNow;
     }
 }
