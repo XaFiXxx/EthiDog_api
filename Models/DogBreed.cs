@@ -1,6 +1,5 @@
 using EthiDog.Api.Helpers;
 using EthiDog.Api.Models.Enums;
-using EthiDog.Api.Models;
 
 namespace EthiDog.Api.Models;
 
@@ -350,6 +349,51 @@ public class DogBreed
         IsPublished = false;
         UpdatedAt = DateTimeOffset.UtcNow;
     }
+    
+    public void SetCharacteristics(
+        int activityLevel,
+        int mentalStimulationLevel,
+        int groomingLevel,
+        int sheddingLevel,
+        int vocalizationLevel,
+        int preyDriveLevel,
+        int solitudeSensitivityLevel,
+        int trainingComplexityLevel,
+        SizeCategory sizeCategory
+    )
+    {
+        if (Characteristics is null)
+        {
+            Characteristics = new BreedCharacteristic(
+                Id,
+                activityLevel, 
+                mentalStimulationLevel,
+                groomingLevel,
+                sheddingLevel,
+                vocalizationLevel,
+                preyDriveLevel,
+                solitudeSensitivityLevel,
+                trainingComplexityLevel,
+                sizeCategory
+            );
+        }
+        else
+        {
+            Characteristics.Update(
+                activityLevel, 
+                mentalStimulationLevel,
+                groomingLevel,
+                sheddingLevel,
+                vocalizationLevel,
+                preyDriveLevel,
+                solitudeSensitivityLevel,
+                trainingComplexityLevel,
+                sizeCategory
+            );
+        }
+
+        UpdatedAt = DateTimeOffset.UtcNow;
+    }
 
     // Validation des informations générales
     private static void ValidateGeneralInformation(
@@ -414,50 +458,5 @@ public class DogBreed
                 "La valeur maximale doit être supérieure ou égale à la valeur minimale.",
                 maxParameterName);
         }
-    }
-
-    public void SetCharacteristics(
-        int activityLevel,
-        int mentalStimulationLevel,
-        int groomingLevel,
-        int sheddingLevel,
-        int vocalizationLevel,
-        int preyDriveLevel,
-        int solitudeSensitivityLevel,
-        int trainingComplexityLevel,
-        SizeCategory sizeCategory
-    )
-    {
-        if (Characteristics == null)
-        {
-            Characteristics = new BreedCharacteristic(
-                Id,
-                activityLevel, 
-                mentalStimulationLevel,
-                groomingLevel,
-                sheddingLevel,
-                vocalizationLevel,
-                preyDriveLevel,
-                solitudeSensitivityLevel,
-                trainingComplexityLevel,
-                sizeCategory
-                );
-        }
-        else
-        {
-            Characteristics.Update(
-                activityLevel, 
-                mentalStimulationLevel,
-                groomingLevel,
-                sheddingLevel,
-                vocalizationLevel,
-                preyDriveLevel,
-                solitudeSensitivityLevel,
-                trainingComplexityLevel,
-                sizeCategory
-                );
-        }
-
-        UpdatedAt = DateTimeOffset.UtcNow;
     }
 }

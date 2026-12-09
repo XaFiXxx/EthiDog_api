@@ -19,6 +19,9 @@ public class BreedCharacteristic
 
     public SizeCategory SizeCategory { get; private set; }
     
+    public DateTimeOffset CreatedAt { get; private set; }
+    public DateTimeOffset? UpdatedAt { get; private set; }
+    
     private BreedCharacteristic() {}
 
     public BreedCharacteristic(
@@ -66,6 +69,9 @@ public class BreedCharacteristic
         TrainingComplexityLevel = trainingComplexityLevel;
 
         SizeCategory = sizeCategory;
+
+
+        CreatedAt = DateTimeOffset.UtcNow;
     }
 
     public void Update(
@@ -101,6 +107,8 @@ public class BreedCharacteristic
         TrainingComplexityLevel = trainingComplexityLevel;
 
         SizeCategory = sizeCategory;
+
+        UpdatedAt = DateTimeOffset.UtcNow;
     }
 
     private static void ValidateLevel(int level, string parameterName)
