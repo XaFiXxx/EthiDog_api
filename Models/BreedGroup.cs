@@ -12,6 +12,9 @@ public class BreedGroup
 
     // Relations EF Core
     public List<BreedSection> Sections { get; private set; } = [];
+    
+    public DateTimeOffset CreatedAt { get; private set; }
+    public DateTimeOffset? UpdatedAt { get; private set; }
 
     // Constructeur EF Core
     private BreedGroup() { }
@@ -36,5 +39,28 @@ public class BreedGroup
         Slug = SlugHelper.Generate(Name);
         FciGroupNumber = fciGroupNumber;
         Description = description?.Trim();
+        CreatedAt = DateTimeOffset.UtcNow;
+    }
+    
+    public void Update(
+        string name,
+        int fciGroupNumber,
+        string? description)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException(
+                "Le nom du groupe est obligatoire.",
+                nameof(name));
+
+        if (fciGroupNumber is < 1 or > 10)
+            throw new ArgumentOutOfRangeException(
+                nameof(fciGroupNumber),
+                "Le numéro de groupe FCI doit être compris entre 1 et 10.");
+
+        Name = name.Trim();
+        Slug = SlugHelper.Generate(Name);
+        FciGroupNumber = fciGroupNumber;
+        Description = description?.Trim();
+        UpdatedAt = DateTimeOffset.UtcNow;
     }
 }

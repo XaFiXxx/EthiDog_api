@@ -84,6 +84,8 @@ builder.Services.AddOpenApi();
 
 // Services
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<BreedGroupService>();
+builder.Services.AddScoped<BreedSectionService>();
 
 builder.Services.AddAntiforgery(options =>
 {
