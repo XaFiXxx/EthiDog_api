@@ -93,7 +93,8 @@ public class DogBreed
         string name,
         string description,
         bool isFciRecognized,
-        Guid? breedSectionId)
+        Guid? breedSectionId,
+        string? originCountry = null)
     {
         ValidateGeneralInformation(name, description, isFciRecognized, breedSectionId);
 
@@ -102,6 +103,7 @@ public class DogBreed
         Name = name.Trim();
         Slug = SlugHelper.Generate(Name);
         Description = description.Trim();
+        OriginCountry = originCountry?.Trim();
 
         IsFciRecognized = isFciRecognized;
         BreedSectionId = breedSectionId;
