@@ -77,7 +77,7 @@ builder.Services.AddCors(options =>
 });
 
 // Controllers
-builder.Services.AddControllers();
+builder.Services.AddControllersWithViews();
 
 // OpenAPI
 builder.Services.AddOpenApi();
@@ -86,6 +86,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<BreedGroupService>();
 builder.Services.AddScoped<BreedSectionService>();
+builder.Services.AddScoped<DogBreedService>();
 
 builder.Services.AddAntiforgery(options =>
 {

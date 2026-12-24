@@ -191,7 +191,264 @@ public class DogBreedService
 
         return MapToDto(dogBreed);
     }
-    
+
+    public async Task<DogBreedDto?> UpdateNeedsAndEducationAsync(
+        Guid id,
+        UpdateNeedsAndEducationDto dto)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.UpdateNeedsAndEducation(
+            dto.ExerciseNeeds,
+            dto.MentalNeeds,
+            dto.EducationAdvice,
+            dto.SocializationAdvice);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<DogBreedDto?> UpdateLivingConditionsAsync(
+        Guid id,
+        UpdateLivingConditionsDto dto)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.UpdateLivingConditions(
+            dto.LivingConditions,
+            dto.ChildrenCompatibility,
+            dto.DogsCompatibility,
+            dto.OtherAnimalsCompatibility);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<DogBreedDto?> UpdateHealthAndGroomingAsync(
+        Guid id,
+        UpdateHealthAndGroomingDto dto)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.UpdateHealthAndGrooming(
+            dto.HealthInformation,
+            dto.GroomingAdvice);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<DogBreedDto?> UpdateAdoptionInformationAsync(
+        Guid id,
+        UpdateAdoptionInformationDto dto)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.UpdateAdoptionInformation(
+            dto.IdealOwnerProfile,
+            dto.PointsOfVigilance,
+            dto.AdoptionAdvice,
+            dto.ReasonsToAdopt,
+            dto.ReasonsNotToAdopt);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<DogBreedDto?> UpdatePhysicalAppearanceAsync(
+        Guid id,
+        UpdatePhysicalAppearanceDto dto)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.UpdatePhysicalAppearance(
+            dto.PhysicalAppearance,
+            dto.CoatType,
+            dto.CoatColors);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<DogBreedDto?> UpdatePhysicalCharacteristicsAsync(
+        Guid id,
+        UpdatePhysicalCharacteristicsDto dto)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.UpdatePhysicalCharacteristics(
+            dto.MaleHeightMinCm,
+            dto.MaleHeightMaxCm,
+            dto.FemaleHeightMinCm,
+            dto.FemaleHeightMaxCm,
+            dto.MaleWeightMinKg,
+            dto.MaleWeightMaxKg,
+            dto.FemaleWeightMinKg,
+            dto.FemaleWeightMaxKg,
+            dto.LifeExpectancyMin,
+            dto.LifeExpectancyMax);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<DogBreedDto?> UpdateBudgetAsync(
+        Guid id,
+        UpdateBudgetDto dto)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.UpdateBudget(
+            dto.PurchasePriceMin,
+            dto.PurchasePriceMax,
+            dto.MonthlyCostMin,
+            dto.MonthlyCostMax,
+            dto.BudgetAdvice);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<DogBreedDto?> SetPrimaryImageAsync(
+        Guid id,
+        Guid imageId)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.SetPrimaryImage(imageId);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<DogBreedDto?> PublishAsync(Guid id)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.Publish();
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<DogBreedDto?> UnpublishAsync(Guid id)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return null;
+        }
+        
+        dogBreed.Unpublish();
+
+        await _appDbContext.SaveChangesAsync();
+
+        return MapToDto(dogBreed);
+    }
+
+    public async Task<bool> DeleteDogBreedAsync(Guid id)
+    {
+        var dogBreed = await _appDbContext.DogBreeds
+            .Include(breed => breed.Characteristics)
+            .Include(breed => breed.Images)
+            .FirstOrDefaultAsync(breed => breed.Id == id);
+
+        if (dogBreed == null)
+        {
+            return false;
+        }
+
+        _appDbContext.Remove(dogBreed);
+
+        await _appDbContext.SaveChangesAsync();
+
+        return true;
+    }
     
     // METHODES PRIVATE
     private IQueryable<DogBreedDto> ProjectDogBreeds(
