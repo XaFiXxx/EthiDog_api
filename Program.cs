@@ -87,6 +87,7 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<BreedGroupService>();
 builder.Services.AddScoped<BreedSectionService>();
 builder.Services.AddScoped<DogBreedService>();
+builder.Services.AddScoped<BreedCharacteristicsService>();
 
 builder.Services.AddAntiforgery(options =>
 {
