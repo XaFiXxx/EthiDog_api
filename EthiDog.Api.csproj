@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <Folder Include="Dtos\Breed\" />
+    <Folder Include="wwwroot\" />
   </ItemGroup>
 
 </Project>

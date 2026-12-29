@@ -37,6 +37,16 @@ public class BreedImage
         AltText = altText.Trim();
         IsPrimary = false;
     }
+    
+    public void UpdateFilePath(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath))
+            throw new ArgumentException(
+                "Le chemin de l'image ne peut pas être vide.",
+                nameof(filePath));
+
+        FilePath = filePath.Trim();
+    }
 
     public void UpdateAltText(string altText)
     {

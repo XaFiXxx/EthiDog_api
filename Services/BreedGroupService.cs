@@ -88,6 +88,15 @@ public class BreedGroupService
             dto.Description
         );
 
+        bool slugExists = await _appDbContext.BreedGroups
+            .AnyAsync(group => group.Slug == breedGroup.Slug);
+
+        if (slugExists)
+        {
+            throw new InvalidOperationException(
+                "Un groupe avec ce slug existe déjà.");
+        }
+
         _appDbContext.BreedGroups.Add(breedGroup);
 
         await _appDbContext.SaveChangesAsync();
@@ -132,6 +141,15 @@ public class BreedGroupService
             dto.FciGroupNumber,
             dto.Description
         );
+
+        bool slugTaken = await _appDbContext.BreedGroups
+            .AnyAsync(group => group.Slug == breedGroup.Slug && group.Id != id);
+        
+        if (slugTaken)
+        {
+            throw new InvalidOperationException(
+                "Un groupe avec ce slug existe déjà.");
+        }
 
         await _appDbContext.SaveChangesAsync();
 

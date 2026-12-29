@@ -11,10 +11,14 @@ namespace EthiDog.Api.Services;
 public class DogBreedService
 {
     private readonly AppDbContext _appDbContext;
+    private readonly ImageService _imageService;
 
-    public DogBreedService(AppDbContext appDbContext)
+    public DogBreedService(
+        AppDbContext appDbContext,
+        ImageService imageService)
     {
         _appDbContext = appDbContext;
+        _imageService = imageService;
     }
 
     public async Task<List<DogBreedListDto>> GetAllAsync()
@@ -442,10 +446,19 @@ public class DogBreedService
         {
             return false;
         }
+        
+        var imagePaths = dogBreed.Images
+            .Select(image => image.FilePath)
+            .ToList();
 
         _appDbContext.Remove(dogBreed);
 
         await _appDbContext.SaveChangesAsync();
+
+        for (var i = 0; i < imagePaths.Count; i++)
+        {
+            _imageService.DeleteImage(imagePaths[i]);
+        }
 
         return true;
     }

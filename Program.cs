@@ -88,6 +88,8 @@ builder.Services.AddScoped<BreedGroupService>();
 builder.Services.AddScoped<BreedSectionService>();
 builder.Services.AddScoped<DogBreedService>();
 builder.Services.AddScoped<BreedCharacteristicsService>();
+builder.Services.AddScoped<BreedImageService>();
+builder.Services.AddScoped<ImageService>();
 
 builder.Services.AddAntiforgery(options =>
 {
@@ -113,6 +115,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseCors("AdminFrontend");
+
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();
