@@ -393,6 +393,9 @@ namespace EthiDog.Api.Migrations
                     b.HasIndex("QuestionnaireQuestionId", "Code")
                         .IsUnique();
 
+                    b.HasIndex("QuestionnaireQuestionId", "DisplayOrder")
+                        .IsUnique();
+
                     b.ToTable("QuestionnaireOptions");
                 });
 

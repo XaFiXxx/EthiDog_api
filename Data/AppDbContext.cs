@@ -142,6 +142,9 @@ public class AppDbContext : IdentityDbContext
 
             // Un code unique au sein d'une même question
             entity.HasIndex(o => new { o.QuestionnaireQuestionId, o.Code }).IsUnique();
+
+            // Un ordre d'affichage unique au sein d'une même question
+            entity.HasIndex(o => new { o.QuestionnaireQuestionId, o.DisplayOrder }).IsUnique();
         });
     }
 }
