@@ -90,6 +90,8 @@ builder.Services.AddScoped<DogBreedService>();
 builder.Services.AddScoped<BreedCharacteristicsService>();
 builder.Services.AddScoped<BreedImageService>();
 builder.Services.AddScoped<ImageService>();
+builder.Services.AddScoped<QuestionService>();
+builder.Services.AddScoped<OptionService>();
 
 builder.Services.AddAntiforgery(options =>
 {

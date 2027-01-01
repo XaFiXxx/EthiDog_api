@@ -126,6 +126,7 @@ public class AppDbContext : IdentityDbContext
             entity.Property(q => q.Description).HasMaxLength(1000);
 
             entity.HasIndex(q => q.Code).IsUnique();
+            entity.HasIndex(q => q.DisplayOrder).IsUnique();
 
             entity.HasMany(q => q.Options)
                 .WithOne(o => o.QuestionnaireQuestion)

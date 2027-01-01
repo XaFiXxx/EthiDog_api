@@ -35,7 +35,6 @@ public class QuestionnaireQuestion
         ValidateQuestion(text, displayOrder, questionType);
 
         Id = Guid.NewGuid();
-
         Code = code.Trim();
         Text = text.Trim();
         Description = description?.Trim();
